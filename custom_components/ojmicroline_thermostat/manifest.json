@@ -19,7 +19,7 @@
         "ojmicroline_thermostat"
     ],
     "requirements": [
-        "ojmicroline-thermostat @ git+https://github.com/laurensdehoorne/python-ojmicroline-thermostat@feat/wd5-thermostat-update-flash"
+        "ojmicroline-thermostat @ https://github.com/laurensdehoorne/python-ojmicroline-thermostat/releases/download/3.11.1.dev1/ojmicroline_thermostat-3.11.1.dev1-py3-none-any.whl"
     ],
     "version": "0.0.0"
 }
