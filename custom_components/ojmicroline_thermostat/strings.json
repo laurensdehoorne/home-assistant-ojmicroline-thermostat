@@ -251,6 +251,16 @@
                     "description": "The day's events in order, each with a time (HH:MM) and a temperature in °C, within the limits of the thermostat."
                 }
             }
+        },
+        "flash_thermostat": {
+            "name": "Flash thermostat",
+            "description": "Make the thermostat flash, to tell it apart from the others (WD5 series, through the cloud).",
+            "fields": {
+                "seconds": {
+                    "name": "Seconds",
+                    "description": "How long the thermostat flashes."
+                }
+            }
         }
     },
     "selector": {
