@@ -38,6 +38,11 @@ set_thermostat_mode:
       integration: ojmicroline_thermostat
       domain: climate
   fields:
+    omit_fields:
+      required: false
+      default: false
+      selector:
+        boolean:
     preset:
       required: true
       example: manual

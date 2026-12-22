@@ -147,6 +147,7 @@ async def async_setup_entry(
             probatio.Optional(ATTR_TEMPERATURE): probatio.All(
                 probatio.Coerce(float), probatio.Range(min=5, max=40)
             ),
+            probatio.Optional("omit_fields", default=False): cv.boolean,
         },
         "async_set_thermostat_mode",
     )
@@ -480,7 +481,11 @@ class OJMicrolineThermostat(OJMicrolineEntity, ClimateEntity):
         )
 
     async def async_set_thermostat_mode(
-        self, preset: str, temperature: float | None = None
+        self,
+        preset: str,
+        temperature: float | None = None,
+        *,
+        omit_fields: bool = False,
     ) -> None:
         """Set the mode of this thermostat only, not of its whole group.
 
@@ -495,6 +500,7 @@ class OJMicrolineThermostat(OJMicrolineEntity, ClimateEntity):
             HA_TO_VENDOR_STATE[preset],
             None if temperature is None else round(temperature * 100),
             self.options.get(CONF_COMFORT_MODE_DURATION),
+            omit_fields=omit_fields,
         )
 
     async def async_flash_thermostat(self, seconds: int = 10) -> None:

@@ -641,6 +641,8 @@ class OJMicrolineDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Thermosta
         regulation_mode: int,
         temperature: int | None,
         duration: int | None = None,
+        *,
+        omit_fields: bool = False,
     ) -> None:
         """Set the mode of one thermostat through the cloud (WD5 series).
 
@@ -675,6 +677,7 @@ class OJMicrolineDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Thermosta
                     regulation_mode,
                     temperature,
                     duration or COMFORT_DURATION,
+                    omit_fields=omit_fields,
                 )
             )
         except OJMicrolineError as error:
