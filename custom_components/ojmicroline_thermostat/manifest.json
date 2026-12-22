@@ -19,7 +19,7 @@
         "ojmicroline_thermostat"
     ],
     "requirements": [
-        "ojmicroline-thermostat==3.12.0"
+        "ojmicroline-thermostat @ https://github.com/laurensdehoorne/python-ojmicroline-thermostat/releases/download/3.12.1.dev2/ojmicroline_thermostat-3.12.1.dev2-py3-none-any.whl"
     ],
     "version": "0.0.0"
 }
